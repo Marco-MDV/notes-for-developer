@@ -1,5 +1,7 @@
 # React Native practical guide
 
+[Guida completa in italiano, con immagini e documento Word](React-Native-IT/README.md)
+
 Build a reading list, open a book in a second screen, then save notes across app restarts. These examples target Android and iOS. If you already use React on the web, components, props and hooks carry over. The renderer creates native views and Metro serves your JavaScript during development.
 
 ## Run the examples
