@@ -1,359 +1,385 @@
 # React Native · Guida pratica in italiano
 
-[Scarica il documento Word completo](Guida-React-Native.docx) · [Apri i tre esempi eseguibili](../React-Native.md#run-the-examples)
+[Scarica la guida in Word](Guida-React-Native.docx) · [Avvia gli esempi con Expo](../React-Native.md#run-the-examples)
 
 ## Indice
 
 1. [Che cos’è React Native](#scheda-1)
 2. [Come funziona il rendering](#scheda-2)
-3. [Expo e progetti nativi](#scheda-3)
-4. [Creare un progetto](#scheda-4)
-5. [Struttura del progetto](#scheda-5)
+3. [Scegliere tra Expo e un progetto nativo](#scheda-3)
+4. [Creare e avviare il progetto](#scheda-4)
+5. [Orientarsi nei file del progetto](#scheda-5)
 6. [Componenti e stili](#scheda-6)
-7. [Flexbox](#scheda-7)
-8. [Da HTML a React Native](#scheda-8)
+7. [Disporre gli elementi con Flexbox](#scheda-7)
+8. [Da HTML ai componenti nativi](#scheda-8)
 9. [Liste con ScrollView e FlatList](#scheda-9)
-10. [Quiz sulle liste](#scheda-10)
-11. [Dividere i componenti](#scheda-11)
-12. [Modali e animazioni](#scheda-12)
-13. [Immagini](#scheda-13)
-14. [Barra di stato](#scheda-14)
-15. [Organizzare le schermate](#scheda-15)
-16. [Pulsanti](#scheda-16)
-17. [Safe area](#scheda-17)
-18. [Passare da una schermata all’altra](#scheda-18)
-19. [Testo annidato](#scheda-19)
-20. [Interfacce adattive](#scheda-20)
-21. [Navigazione con uno stack](#scheda-21)
-22. [Redux e Context](#scheda-22)
-23. [Navigazione programmatica](#scheda-23)
-24. [Gestire gli input](#scheda-24)
-25. [Richieste HTTP](#scheda-25)
-26. [Autenticazione](#scheda-26)
+10. [Verifica pratica sulle liste](#scheda-10)
+11. [Estrarre componenti riutilizzabili](#scheda-11)
+12. [Finestre modali e animazioni](#scheda-12)
+13. [Mostrare un’immagine](#scheda-13)
+14. [Configurare la barra di stato](#scheda-14)
+15. [Organizzare schermate e componenti](#scheda-15)
+16. [Scegliere tra Button e Pressable](#scheda-16)
+17. [Rispettare le aree sicure](#scheda-17)
+18. [Decidere quando cambiare schermata](#scheda-18)
+19. [Annidare e formattare il testo](#scheda-19)
+20. [Adattare il layout e gestire la tastiera](#scheda-20)
+21. [Navigare con uno stack](#scheda-21)
+22. [Scegliere tra stato locale, Context e Redux](#scheda-22)
+23. [Navigazione annidata e programmatica](#scheda-23)
+24. [Gestire un campo di testo](#scheda-24)
+25. [Caricare dati con HTTP](#scheda-25)
+26. [Autenticazione e ripristino della sessione](#scheda-26)
 27. [Fotocamera, posizione, mappe e SQLite](#scheda-27)
-28. [Sviluppare senza Expo](#scheda-28)
-29. [Pubblicare l’app](#scheda-29)
+28. [Sviluppare con i progetti nativi](#scheda-28)
+29. [Preparare e pubblicare una build](#scheda-29)
 30. [Notifiche locali e push](#scheda-30)
 
 <a id="scheda-1"></a>
 
 ## 1. Che cos’è React Native
 
-[Guida ed esempi su GitHub](<https://github.com/Marco-MDV/notes-for-developer/blob/main/Front-End/React-Native.md>)
+Con React Native puoi costruire un’app Android e iOS usando componenti, props e hook di React. Per esempio, una riga di un catalogo può ricevere il titolo di un libro e una funzione da chiamare quando il lettore lo seleziona.
 
-React Native ti permette di scrivere schermate Android e iOS con componenti React. Se conosci React sul web, ritrovi props, stato e hook. Per disporre una scheda sullo schermo parti da View, per mostrarne il titolo usa Text e per renderla interattiva usa Pressable.
-[Documentazione ufficiale](<https://reactnative.dev/docs/getting-started>)
+Sul telefono, View dispone gli elementi, Text mostra il titolo e Pressable gestisce il tocco. Il componente che possiede i dati decide che cosa succede dopo la selezione. Questa divisione permette di riutilizzare la riga in schermate diverse.
 
-
+[Apri i tre esempi del repository](https://github.com/Marco-MDV/notes-for-developer/tree/main/Front-End/examples/react-native)
 
 ![Che cos’è React Native — figura 1](media/image24.png)
+
 
 <a id="scheda-2"></a>
 
 ## 2. Come funziona il rendering
 
-Quando cambia lo stato, React calcola quali elementi aggiornare. Il renderer di React Native applica le modifiche alle viste della piattaforma. Metro prepara il codice JavaScript durante lo sviluppo. Una dipendenza con nuovo codice nativo richiede una build che la includa.
-
-
+Quando cambia lo stato, React calcola quali elementi dell’interfaccia aggiornare. Il renderer di React Native applica le modifiche alle viste della piattaforma. Se cambi il titolo di una riga, puoi aggiornare il testo mantenendo la posizione della lista.
 
 ![Come funziona il rendering — figura 2](media/image21.png)
 
-
-
-
+Durante lo sviluppo, Metro risolve gli import e prepara il bundle JavaScript. Fast Refresh mostra molte modifiche mentre lavori. Quando aggiungi una dipendenza che contiene codice nativo, il client installato sul telefono deve includere quel codice.
 
 ![Come funziona il rendering — figura 3](media/image14.png)
 
+
 <a id="scheda-3"></a>
 
-## 3. Expo e progetti nativi
+## 3. Scegliere tra Expo e un progetto nativo
 
-Expo è un framework per React Native. Expo Go permette di provare i moduli inclusi nel suo client. Una development build è una copia di sviluppo della tua app e può includere moduli nativi scelti da te. Puoi anche gestire direttamente i progetti Android e iOS.
-[Documentazione ufficiale](<https://docs.expo.dev/develop/development-builds/introduction/>)
+Expo è un framework per React Native. Expo Go è un’app già compilata con un insieme prestabilito di moduli: è comoda per provare un esercizio che usa quei moduli. Una development build è una versione di sviluppo della tua app e può includere dipendenze native aggiuntive.
 
+Puoi anche gestire direttamente i progetti Android e iOS. Questa scelta riguarda soprattutto chi mantiene configurazione, compilazione e integrazioni native. In entrambi i percorsi scrivi componenti React Native.
 
+[Quando usare una development build](https://docs.expo.dev/develop/development-builds/introduction/)
 
-![Expo e progetti nativi — figura 4](media/image22.png)
+![Scegliere tra Expo e un progetto nativo — figura 4](media/image22.png)
+
 
 <a id="scheda-4"></a>
 
-## 4. Creare un progetto
+## 4. Creare e avviare il progetto
 
-Per seguire gli esempi con App.js, installa Node.js LTS e crea un progetto con il template blank. Esegui i tre comandi in sequenza.
+Installa Node.js LTS. Per seguire gli esempi di questa guida scegli il template blank: il suo punto di ingresso applicativo è App.js. Esegui questi comandi in una cartella di lavoro.
+
 ```sh
 npx create-expo-app@latest NoteMobile --template blank
 cd NoteMobile
 npx expo start
 ```
-[Documentazione ufficiale](<https://docs.expo.dev/get-started/create-a-project/>)
 
-scarica [Node](<https://nodejs.org/en/>) sul pc
-vai sul sito uffciale di [react native](<https://reactnative.dev/>) 
-esegui il comando “npx create-expo-app@latest” → fare “cd NomeDelProgetto” → ed in seguito fare “npx expo start” 
-per avviare il programma puoi 
+Apri il progetto in un client compatibile con l’SDK installato. Se usi un telefono sulla rete locale, il dispositivo deve poter raggiungere il computer che esegue Metro. Cambia il testo iniziale e salva il file per verificare il collegamento.
 
+[Creare un progetto Expo](https://docs.expo.dev/get-started/create-a-project/)
 
-![Creare un progetto — figura 5](media/image17.png)
+![Creare e avviare il progetto — figura 5](media/image17.png)
+
 
 <a id="scheda-5"></a>
 
-## 5. Struttura del progetto
+## 5. Orientarsi nei file del progetto
 
-Apri package.json per vedere script e dipendenze, app.json per nome, icona e configurazione nativa, assets per le risorse. Nel template blank modifica App.js. In un progetto Expo Router cerca la directory delle route (app o src/app) e il suo _layout.tsx. Modifica un testo nella schermata iniziale e verifica il risultato con Fast Refresh.
+Parti da App.js per modificare la schermata iniziale del template blank. In package.json trovi gli script e le versioni delle dipendenze; in app.json trovi il nome dell’app, le icone e la configurazione dei plugin. La cartella assets raccoglie immagini e altre risorse incluse nel pacchetto.
+
+Un progetto con Expo Router organizza le schermate nella directory app o src/app. Il file _layout.tsx descrive il layout condiviso e il navigatore. Prima di copiare un esempio, verifica quale punto di ingresso usa il tuo progetto.
+
 
 <a id="scheda-6"></a>
 
 ## 6. Componenti e stili
 
-Per applicare uno stile, passa un oggetto alla prop style. Per riusarlo, assegna un nome alla regola con StyleSheet.create. Esempio: const styles = StyleSheet.create({ container: { padding: 16 } }); poi usa &lt;View style={styles.container}>. In un array di stili, l’ultima regola ha precedenza sulle proprietà ripetute.
+La prop style accetta un oggetto JavaScript oppure un array di stili. Puoi usare un oggetto inline per un valore dinamico e StyleSheet.create per le regole condivise. Negli array, se due regole impostano la stessa proprietà, prevale l’ultima.
 
-Tieni presente che non puoi usare il “div” poiché manca il DOM, dispetto di quando sviluppi nella parte web, qui devi usare i componenti di react native che so uguali ma con altra nomenclatura. 
-Parallelismi tra componenti in base alle situazioni 
+```jsx
+import { StyleSheet, Text, View } from 'react-native';
 
+export default function BookCard({ title }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.title}>{title}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { padding: 16, backgroundColor: '#f1f5f9' },
+  title: { fontSize: 18, fontWeight: '600' },
+});
+```
+
+Le proprietà composte si scrivono in camelCase, come backgroundColor. Un valore numerico per il padding esprime un’unità di layout indipendente dalla densità dello schermo.
 
 ![Componenti e stili — figura 6](media/image24.png)
 
 
-[qui](<https://reactnative.dev/docs/components-and-apis>) puoi trovare i componenti di react native.
-Quando parli di personalizzazione di un app non parli di CSS ma di due strade Inline Styles (dove passi uno stile come props) e di StyleSheet Objects che è scritto in Javascript anche se è ispirato al CSS come sintassi.
-Le sintassi sono diverse fra Inline Styles e StyleSheet Objects, la prima utilizza la proprietà “style” come proprietà da mettere nell’elemento e scriverci direttamente dentro esempio
-&lt;Text style={{margin:16}}/>
- (come se fosse proprio lo style in line che usavi nel css degli elementi html) mentre lo StyleSheet Objects è la creazione di un oggetto con la sintassi:
-
-“
-const styles = StyleSheet.create({
-container: {
-…
-}
-})
-”
-all’interno puoi mettere più oggetti oltre conainer e li richiami con la sintassi nell’oggetto style={styles.container}
-
-aggiunte:
-per i colori clicca [qui](<https://reactnative.dev/docs/colors>)
-per vedere le proprietà di view clicca [qui](<https://reactnative.dev/docs/view>)
-per vedere le props che puoi passare in style clicca [qui](<https://reactnative.dev/docs/view-style-propshttps://reactnative.dev/docs/view-style-props>)
-
 <a id="scheda-7"></a>
 
-## 7. Flexbox
+## 7. Disporre gli elementi con Flexbox
 
-In una View i figli si dispongono in colonna per impostazione predefinita. Con flexDirection: 'row' l’asse principale diventa orizzontale. justifyContent distribuisce lo spazio lungo quell’asse, alignItems agisce sull’asse trasversale. Prova a invertire row e column in una View con due pulsanti.
+In una View, flexDirection vale column per impostazione predefinita. Con due pulsanti, quindi, il secondo appare sotto il primo. Imposta flexDirection su row per affiancarli.
+
+justifyContent distribuisce lo spazio lungo l’asse principale; alignItems allinea gli elementi sull’asse trasversale. In una riga, justifyContent: 'space-between' allontana due pulsanti verso i bordi se il contenitore ha spazio libero. Con alignItems: 'center' li centri in verticale.
+
+Prova a cambiare solo row in column. Osserva come cambia la direzione in cui viene distribuito lo spazio.
+
 
 <a id="scheda-8"></a>
 
-## 8. Da HTML a React Native
+## 8. Da HTML ai componenti nativi
 
-| HTML (React Web) | React Native | Note |
+Usa questa tabella per scegliere il componente in base al comportamento desiderato. Per i controlli interattivi, verifica anche il nome e il ruolo annunciati da VoiceOver o TalkBack.
+
+| HTML | React Native | Uso |
 | --- | --- | --- |
-| &lt;div> | &lt;View> | Contenitore generico (layout, box, wrapper ecc.) |
-| &lt;span> | &lt;Text> | In React Native anche testi inline vanno dentro &lt;Text> |
-| &lt;p> / &lt;h1>-&lt;h6> | &lt;Text> | Non ci sono heading tag. Usi &lt;Text> con stili diversi (fontSize, fontWeight) |
-| &lt;img> | &lt;Image> | Serve una source (da URI o require) |
-| &lt;button> | &lt;Pressable> / &lt;TouchableOpacity> / &lt;Button> | Meglio Pressable o TouchableOpacity per massimo controllo |
-| &lt;a> | &lt;Text onPress> + Linking API | Non esiste &lt;a>, si usa &lt;Text> con onPress e Linking.openURL() |
-| &lt;ul> / &lt;ol> | &lt;FlatList> / &lt;ScrollView> + &lt;Text> | Niente lista semantica. Usa FlatList per liste dinamiche |
-| &lt;form> | Manuale (non esiste &lt;form>) | Usi &lt;TextInput>, state, e funzioni per gestire il submit |
-| &lt;input> | &lt;TextInput> | Per inserire testo. Supporta secureTextEntry, keyboardType, placeholder ecc. |
-| &lt;textarea> | &lt;TextInput multiline={true}> | Stesso componente con multiline a true |
-| &lt;select> | Picker da @react-native-picker/picker | Non esiste nativamente, usa librerie come react-native-picker-select |
-| &lt;label> | Testo &lt;Text> sopra o vicino all’input | Nessun elemento label nativo |
-| &lt;section> / &lt;article> | &lt;View> | Strutture semantiche non esistono. Usa &lt;View> e gestisci con stili |
-| &lt;nav> | &lt;View> + librerie navigazione | Per navigazione usa react-navigation o simili |
-| &lt;header> / &lt;footer> | &lt;View> | Non esistono semanticamente, ma li puoi ricreare come layout con &lt;View> |
+| `<div>` | `View` | Raggruppa i figli e ne definisce il layout. |
+| `<span>` | `Text annidato` | Applica uno stile a parte di una frase. |
+| `<p>, <h1>–<h6>` | `Text` | Definisci lo stile del testo. Per un titolo, assegna anche il ruolo accessibile appropriato. |
+| `<img>` | `Image` | Passa una risorsa locale o un URI nella prop source. |
+| `<button>` | `Button o Pressable` | Usa Button per un’azione standard e Pressable per un controllo personalizzato. |
+| `<a>` | `Text o Pressable con Linking` | Per aprire un URL esterno usa Linking.openURL e gestisci gli errori di apertura. |
+| `<ul>, <ol>` | `FlatList o ScrollView` | Per liste lunghe usa FlatList. Per pochi elementi può bastare ScrollView. |
+| `<form>` | `View con controlli e azioni` | Gestisci i valori, la validazione e l’invio nella schermata. |
+| `<input>` | `TextInput` | Configura il tipo di tastiera e la gestione del testo in base al campo. |
+| `<textarea>` | `TextInput con multiline` | Consente l’inserimento su più righe. |
+| `<select>` | `Picker da @react-native-picker/picker` | Installa il pacchetto se ti occorre un selettore nativo. |
+| `<label>` | `Text e nome accessibile` | Mostra un’etichetta e verifica che il lettore di schermo annunci il nome del campo. |
+| `<section>, <article>` | `View` | Organizza visivamente il contenuto e assegna i ruoli accessibili pertinenti. |
+| `<nav>` | `Navigatore` | Usa stack, tab o drawer secondo la struttura delle destinazioni. |
+| `<header>, <footer>` | `View o elementi del navigatore` | Gestisci l’intestazione, il piè di pagina e gli inset della piattaforma. |
 
 <a id="scheda-9"></a>
 
 ## 9. Liste con ScrollView e FlatList
 
-Una ScrollView monta tutti i figli. È adatta a un modulo breve. Con una lista lunga usa FlatList, che monta le righe in una finestra intorno all’area visibile. renderItem riceve un oggetto: estrai item per accedere ai tuoi dati. Usa una chiave stabile anche quando filtri o riordini la lista.
+Usa ScrollView per pochi elementi di altezza variabile, per esempio i campi di un modulo. Tutti i figli vengono montati. Per un catalogo lungo, FlatList mantiene una finestra di righe intorno all’area visibile.
 
 ```jsx
+import { FlatList, Text } from 'react-native';
+
 const books = [{ id: '42', title: 'Il barone rampante' }];
-<FlatList data={books} keyExtractor={item => item.id}
-  renderItem={({ item }) => <Text>{item.title}</Text>} />
-[Documentazione ufficiale](<https://reactnative.dev/docs/flatlist>)
+
+export default function Catalog() {
+  return (
+    <FlatList
+      data={books}
+      keyExtractor={book => book.id}
+      renderItem={({ item }) => <Text>{item.title}</Text>}
+      ListEmptyComponent={<Text>Il catalogo è vuoto.</Text>}
+    />
+  );
+}
 ```
+
+renderItem riceve un oggetto con la proprietà item. Usa un identificatore stabile come chiave: se l’utente filtra o riordina il catalogo, ogni riga resta associata allo stesso libro. Conserva l’eventuale selezione fuori dalla riga, perché una riga lontana dall’area visibile può essere smontata.
+
+[Riferimento di FlatList](https://reactnative.dev/docs/flatlist)
+
 
 <a id="scheda-10"></a>
 
-## 10. Quiz sulle liste
+## 10. Verifica pratica sulle liste
 
-Prova a rispondere prima di leggere la soluzione.
-Come trasformi un piccolo array in componenti? Con map(), assegnando una key stabile a ogni figlio.
-Come fai scorrere un modulo più alto dello schermo? Racchiudilo in una ScrollView con altezza delimitata dal layout.
-Quale componente scegli per un lungo catalogo? FlatList, perché mantiene montata solo una finestra di righe.
+1. Devi mostrare tre preferenze in un modulo. Come le rendi scorrevoli? Usa una ScrollView con uno spazio verticale delimitato dal layout. Puoi generare le tre righe con map() e una chiave stabile.
+
+2. Il catalogo cresce fino a migliaia di titoli. Quale componente scegli? FlatList, così il numero di righe montate resta legato alla finestra di rendering.
+
+3. Dopo un filtro, la spunta si sposta su un altro libro. Che cosa controlli? Verifica che la chiave e lo stato di selezione usino l’ID del libro. L’indice cambia quando cambia l’ordine dei risultati.
+
 
 <a id="scheda-11"></a>
 
-## 11. Dividere i componenti
+## 11. Estrarre componenti riutilizzabili
 
-Estrai un componente quando puoi descriverne il compito con una frase. Per esempio BookRow riceve title e onOpen e disegna una riga. LibraryScreen possiede l’elenco, sceglie la chiave e decide quale dettaglio aprire.
+Se una schermata carica i libri, disegna le righe e apre i dettagli, puoi estrarre BookRow con due props: title e onOpen. La schermata mantiene i dati e conosce il navigatore; la riga si occupa di mostrare un titolo selezionabile.
+
+```jsx
+import { Pressable, Text } from 'react-native';
+
+export function BookRow({ title, onOpen }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onOpen}>
+      <Text>{title}</Text>
+    </Pressable>
+  );
+}
+```
+
+Passa una funzione, per esempio onOpen={() => openBook(book.id)}. In questo modo openBook viene eseguita al tocco.
+
 
 <a id="scheda-12"></a>
 
-## 12. Modali e animazioni
+## 12. Finestre modali e animazioni
 
-Tieni presente in scenari come un pulsante che fa si che ci sia la comparsa, senza animazione, di un elemento puoi anche impostare un model facendo si che l’animazione che vuoi impostare sia più fluida.
+Per espandere una descrizione nella stessa schermata basta il rendering condizionale. Usa Modal quando vuoi presentare un contenuto sopra la schermata, per esempio un pannello di conferma. La prop visible controlla l’apertura; onRequestClose gestisce anche il tasto Indietro di Android.
 
+```jsx
+import { useState } from 'react';
+import { Button, Modal, Text, View } from 'react-native';
 
-con modal:
-```
-import React, { useState, useRef, useEffect } from 'react';
-import { Modal, View, Text, Pressable, Animated, StyleSheet } from 'react-native';
-
-export default function ModalExample() {
-  const [visible, setVisible] = useState(false);
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-
-  const openModal = () => {
-    setVisible(true);
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
-  };
-
-  const closeModal = () => {
-    Animated.timing(fadeAnim, {
-      toValue: 0,
-      duration: 200,
-      useNativeDriver: true,
-    }).start(() => setVisible(false));
-  };
-
+export default function BookPreview() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
-    <View style={styles.container}>
-      <Pressable onPress={openModal}>
-        <Text style={styles.button}>Apri Modal</Text>
-      </Pressable>
-
-      <Modal transparent visible={visible} onRequestClose={closeModal} animationType="none">
-        <Animated.View style={[styles.modalOverlay, { opacity: fadeAnim }]}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalText}>Ciao! Sono un Modal</Text>
-            <Pressable onPress={closeModal}>
-              <Text style={styles.button}>Chiudi</Text>
-            </Pressable>
+    <View>
+      <Button title="Leggi la sinossi" onPress={() => setOpen(true)} />
+      <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+        <View style={{ flex: 1, justifyContent: 'center', padding: 24,
+          backgroundColor: 'rgba(0,0,0,0.5)' }}>
+          <View style={{ backgroundColor: 'white', padding: 20 }}>
+            <Text>Un ragazzo decide di vivere sugli alberi.</Text>
+            <Button title="Chiudi" onPress={close} />
           </View>
-        </Animated.View>
+        </View>
       </Modal>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  button: { fontSize: 18, color: 'blue', padding: 10 },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: 'white',
-    padding: 30,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  modalText: { fontSize: 20, marginBottom: 10 },
-});
 ```
 
-senza modal:
-```
-import React, { useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+Per una dissolvenza semplice basta animationType="fade". Se coordini più animazioni con Animated, conserva il valore animato in un ref e smonta la finestra quando termina l’animazione di uscita.
 
-export default function ConditionalViewExample() {
-  const [showBox, setShowBox] = useState(false);
-
-  return (
-    <View style={styles.container}>
-      <Pressable onPress={() => setShowBox(prev => !prev)}>
-        <Text style={styles.button}>
-          {showBox ? 'Nascondi Box' : 'Mostra Box'}
-        </Text>
-      </Pressable>
-
-      {showBox && (
-        <View style={styles.box}>
-          <Text style={styles.boxText}>Sono una view condizionale 🎉</Text>
-        </View>
-      )}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  button: { fontSize: 18, color: 'green', padding: 10 },
-  box: {
-    marginTop: 20,
-    backgroundColor: '#eee',
-    padding: 20,
-    borderRadius: 8,
-  },
-  boxText: { fontSize: 16 },
-});
-```
 
 <a id="scheda-13"></a>
 
-## 13. Immagini
+## 13. Mostrare un’immagine
 
-Importa Image da react-native. Per un file incluso nell’app usa source={require('./assets/logo.png')}. Per una risorsa remota usa source={{ uri: imageUrl }} e assegna dimensioni o aspectRatio. Con resizeMode="contain" mantieni l’intera immagine visibile.
+Importa Image da react-native. Per un file incluso nell’app, passa a require un percorso letterale. Per un’immagine remota, passa un oggetto con uri e riserva lo spazio nel layout con width e height oppure aspectRatio.
+
+```jsx
+import { Image } from 'react-native';
+
+export function Cover({ url, title }) {
+  return <Image source={{ uri: url }} accessibilityLabel={title}
+    accessible resizeMode="contain" style={{ width: 120, height: 180 }} />;
+}
+```
+
+Con contain vedi la copertina intera. Con cover l’immagine riempie il riquadro e alcune parti possono essere ritagliate.
+
 
 <a id="scheda-14"></a>
 
-## 14. Barra di stato
+## 14. Configurare la barra di stato
 
-Con import { StatusBar } from 'expo-status-bar' usa &lt;StatusBar style="light" /> per le icone chiare su sfondo scuro. Il componente omonimo di react-native usa barStyle="light-content". Scegli la prop in base all’import.
+Controlla da quale pacchetto importi StatusBar. Con expo-status-bar usa la prop style; con il componente di react-native usa barStyle. Le icone chiare sono adatte a uno sfondo scuro.
+
+```jsx
+import { StatusBar } from 'expo-status-bar';
+
+export function LightIcons() {
+  return <StatusBar style="light" />;
+}
+```
+
+L’equivalente nel core è `<StatusBar barStyle="light-content" />`. Il colore delle icone e lo spazio riservato ai bordi dello schermo sono due aspetti distinti del layout.
+
 
 <a id="scheda-15"></a>
 
-## 15. Organizzare le schermate
+## 15. Organizzare schermate e componenti
 
-Raccogli in screens le schermate registrate nel navigatore e in components gli elementi riutilizzabili. Anche un componente piccolo può possedere stato locale, come il testo temporaneo di un campo di ricerca.
+In un progetto con navigazione esplicita, screens può contenere LibraryScreen e BookScreen, mentre components può contenere BookRow e Cover. È una convenzione di progetto. Una schermata rappresenta una destinazione di navigazione, anche quando il suo contenuto è breve.
+
+Tieni lo stato vicino a chi lo usa. Il filtro del catalogo appartiene alla schermata che calcola i risultati. Un indicatore di pressione può restare nel pulsante.
+
 
 <a id="scheda-16"></a>
 
-## 16. Pulsanti
+## 16. Scegliere tra Button e Pressable
 
-Button espone title e onPress per un’azione standard. Per una riga con icona e titolo usa Pressable, assegna accessibilityRole="button" e applica uno stile quando pressed è true. Dai ai pulsanti con sola icona un nome tramite accessibilityLabel.
+Usa Button per un’azione standard con un testo e una funzione onPress. Se vuoi controllare l’aspetto durante il tocco, usa Pressable: la sua prop style può ricevere una funzione che legge pressed.
+
+```jsx
+import { Pressable, Text } from 'react-native';
+
+export function SaveButton({ onSave }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onSave}
+      style={({ pressed }) => ({ padding: 12, opacity: pressed ? 0.6 : 1 })}>
+      <Text>Salva nota</Text>
+    </Pressable>
+  );
+}
+```
+
+Se il pulsante mostra soltanto un’icona, assegna un nome accessibile che descriva l’azione, per esempio «Aggiungi luogo».
+
 
 <a id="scheda-17"></a>
 
-## 17. Safe area
+## 17. Rispettare le aree sicure
 
-Installa il pacchetto con npx expo install react-native-safe-area-context. In un’app blank monta SafeAreaProvider alla radice e importa SafeAreaView dallo stesso pacchetto. Il padding segue gli inset di sistema anche dopo una rotazione. Se il navigatore protegge già l’header, applica solo i bordi che restano scoperti. Il componente SafeAreaView del core è deprecato.
-[Documentazione ufficiale](<https://reactnative.dev/docs/safeareaview>)
+Fotocamera frontale, barra di stato e area dei gesti possono coprire i controlli vicino ai bordi. Installa react-native-safe-area-context con npx expo install react-native-safe-area-context. In un progetto blank, monta SafeAreaProvider alla radice e usa SafeAreaView dallo stesso pacchetto.
+
+Quando l’intestazione del navigatore gestisce già il bordo superiore, limita edges ai bordi ancora scoperti. Verifica una schermata con il telefono ruotato: il margine da proteggere può spostarsi di lato.
+
+[SafeAreaView e deprecazione del componente core](https://reactnative.dev/docs/safeareaview)
+
 
 <a id="scheda-18"></a>
 
-## 18. Passare da una schermata all’altra
+## 18. Decidere quando cambiare schermata
 
-Usa lo stato locale per mostrare e nascondere una parte della stessa schermata. Per un percorso elenco → dettaglio, registra due schermate nello stack: il navigatore gestisce la cronologia e il tasto Indietro.
+Mostra o nascondi un elemento con lo stato locale se l’utente resta nello stesso contesto, come quando apre i filtri. Registra una seconda schermata nello stack quando il dettaglio deve entrare nella cronologia di navigazione.
+
+Nel catalogo, il tocco su un libro apre il dettaglio. Il comando Indietro deve riportare all’elenco precedente. Prova il gesto di sistema o il tasto Indietro oltre al pulsante nell’intestazione.
+
 
 <a id="scheda-19"></a>
 
-## 19. Testo annidato
+## 19. Annidare e formattare il testo
 
-Racchiudi il testo visibile in Text. Puoi annidare un secondo Text per evidenziare una parola mantenendola sulla stessa riga. Per affiancare un’icona e una frase usa una View con flexDirection: 'row'.
+Un Text annidato in un altro Text può cambiare stile a una parola della frase mantenendo il flusso del testo. Per affiancare un’icona e una frase usa invece una View con flexDirection: 'row'.
+
+```jsx
+import { Text } from 'react-native';
+
+export function ReadingStatus() {
+  return <Text>Stato: <Text style={{ fontWeight: '700' }}>letto</Text></Text>;
+}
+```
+
 
 <a id="scheda-20"></a>
 
-## 20. Interfacce adattive
+## 20. Adattare il layout e gestire la tastiera
 
-Leggi const { width, fontScale } = useWindowDimensions() dentro il componente. Il valore viene aggiornato quando cambia la finestra. Decidi se affiancare due colonne in base alla larghezza disponibile e prova anche il testo ingrandito. Per un modulo prova KeyboardAvoidingView con flex: 1 e behavior="padding" su iOS, con una ScrollView interna. Controlla che l’ultimo campo resti raggiungibile con la tastiera aperta.
+Dentro un componente, useWindowDimensions() restituisce larghezza, altezza e scala del testo. I valori cambiano quando cambia la finestra, anche in modalità schermo diviso. Per decidere se affiancare due colonne, considera lo spazio minimo richiesto dai contenuti.
+
+In un modulo, racchiudi una ScrollView in una KeyboardAvoidingView che occupi lo spazio disponibile. Su iOS puoi partire da behavior="padding". Su Android verifica anche come la finestra dell’app reagisce alla tastiera. L’altezza dell’intestazione può richiedere un keyboardVerticalOffset.
+
+Prova pratica: ingrandisci il testo di sistema, ruota il dispositivo e seleziona l’ultimo campo. Devi poter leggere ciò che scrivi e raggiungere il pulsante di invio.
+
 
 <a id="scheda-21"></a>
 
-## 21. Navigazione con uno stack
+## 21. Navigare con uno stack
 
-Nel template Expo blank installa i pacchetti JavaScript con npm install @react-navigation/native @react-navigation/native-stack e i moduli nativi con npx expo install react-native-screens react-native-safe-area-context. Sostituisci App.js con questo esempio.
+In un progetto Expo blank, installa i pacchetti di React Navigation e le dipendenze native. Poi usa il componente seguente come App.js. In un progetto Expo Router il framework gestisce già il contenitore di navigazione.
+
+```sh
+npm install @react-navigation/native @react-navigation/native-stack
+npx expo install react-native-screens react-native-safe-area-context
+```
 
 ```jsx
 import { Button, Text } from 'react-native';
@@ -361,16 +387,12 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 const Stack = createNativeStackNavigator();
-
 function Library({ navigation }) {
-  return <Button title="Apri libro 42"
-    onPress={() => navigation.navigate('Book', { id: '42' })} />;
+  return <Button title="Apri il libro" onPress={() => navigation.navigate('Book', { id: '42' })} />;
 }
-
 function Book({ route }) {
   return <Text>Libro {route.params.id}</Text>;
 }
-
 export default function App() {
   return (
     <NavigationContainer>
@@ -383,419 +405,178 @@ export default function App() {
 }
 ```
 
-Passa l’ID del libro nei parametri. La schermata di dettaglio può così caricare il record aggiornato. Usa lo stack per i dettagli, le tab per sezioni principali e il drawer per un menu laterale. Per un’azione nell’intestazione usa options.headerRight. In un progetto Expo Router il contenitore di navigazione è già gestito dal framework.
-[Documentazione ufficiale](<https://reactnavigation.org/docs/native-stack-navigator/>)
+Usa lo stesso nome di rotta nella registrazione e nella chiamata a navigate. Passa un ID serializzabile: la destinazione può caricare il record aggiornato. Per un’azione nell’intestazione, configura headerRight nelle options della schermata.
+
+[Native Stack Navigator](https://reactnavigation.org/docs/native-stack-navigator/)
+
 
 <a id="scheda-22"></a>
 
-## 22. Redux e Context
+## 22. Scegliere tra stato locale, Context e Redux
 
-Per il testo di un input basta useState. Per condividere una preferenza tra più schermate, esponi valore e setter tramite un Context e avvolgi il navigatore con il provider. Per più flussi di aggiornamento condivisi, Redux Toolkit offre slice e reducer. La persistenza su disco richiede un passaggio esplicito.
+Prima di scegliere una libreria, chiediti chi legge il dato, chi lo modifica e quanto a lungo deve durare. La bozza di un campo può vivere in useState. Un tema condiviso da più schermate può essere esposto tramite un provider di Context.
+
+Quando più funzioni dell’app aggiornano gli stessi record, Redux Toolkit permette di descrivere gli aggiornamenti con slice e reducer. Context e Redux mantengono dati in memoria. Per ritrovarli dopo la chiusura dell’app occorre salvarli e ripristinarli esplicitamente.
+
 
 <a id="scheda-23"></a>
 
-## 23. Navigazione programmatica
+## 23. Navigazione annidata e programmatica
 
-Una tab «Chat» può contenere uno stack con elenco e conversazione. Dal componente registrato nello stack chiama navigation.navigate('Conversation', { id }) e leggi route.params.id nel dettaglio. In un componente discendente puoi ottenere navigation con useNavigation().
+In un’app di messaggistica, la tab Chat può contenere uno stack con le schermate Elenco e Conversazione. Dentro lo stack, navigation.navigate('Conversazione', { id }) apre il dettaglio. Se parti dal navigatore padre, indica anche il navigatore figlio.
+
+```js
+// Chat è la rotta del navigatore figlio; Conversazione è registrata al suo interno.
+navigation.navigate('Chat', {
+  screen: 'Conversazione',
+  params: { id: 'c42' },
+});
+```
+
+La destinazione legge route.params.id. In un componente discendente puoi accedere al navigatore con useNavigation(), purché il componente sia montato nel relativo albero di navigazione. Un drawer è utile per destinazioni di primo livello accessibili da un menu laterale.
+
 
 <a id="scheda-24"></a>
 
-## 24. Gestire gli input
+## 24. Gestire un campo di testo
 
-TextInput passa direttamente la stringa a onChangeText. Per un campo controllato collega value allo stato. defaultValue serve solo per il valore iniziale di un campo non controllato.
+Un TextInput controllato riceve il valore corrente tramite value. onChangeText riceve direttamente la nuova stringa. Usa defaultValue soltanto per inizializzare un campo che poi gestisce il proprio valore.
 
 ```jsx
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
-export default function App() {
+export default function Greeting() {
   const [name, setName] = useState('');
-  return <View style={{ padding: 24 }}>
-    <TextInput accessibilityLabel="Nome" placeholder="Nome" value={name} onChangeText={setName} />
-    <Text>{name.trim() ? `Ciao, ${name.trim()}!` : 'Come ti chiami?'}</Text>
-  </View>;
+  return (
+    <View style={{ padding: 16 }}>
+      <TextInput accessibilityLabel="Nome" placeholder="Nome"
+        value={name} onChangeText={setName} />
+      <Text>{name.trim() ? `Ciao, ${name.trim()}!` : 'Come ti chiami?'}</Text>
+    </View>
+  );
 }
 ```
 
+Mantieni ciò che l’utente digita nello stato. Applica trim() alla validazione o al salvataggio: rimuovere gli spazi a ogni battuta impedirebbe di inserire correttamente un nome composto.
+
+
 <a id="scheda-25"></a>
 
-## 25. Richieste HTTP
+## 25. Caricare dati con HTTP
 
-Da un’app puoi chiamare un backend Express o Firebase tramite HTTPS. Con fetch controlla response.ok prima di leggere response.json(): una risposta HTTP 404 risolve comunque la Promise. Mostra caricamento, risultato vuoto ed errore con possibilità di riprovare. Su un telefono fisico localhost indica il telefono stesso.
+Un’app può chiamare un backend Express, Firebase o un altro servizio raggiungibile tramite HTTPS. Su un telefono fisico, localhost indica il telefono. Durante lo sviluppo usa un indirizzo del computer raggiungibile dal dispositivo.
+
+```js
+export async function fetchBook(baseUrl, id, signal) {
+  const response = await fetch(`${baseUrl}/books/${encodeURIComponent(id)}`, { signal });
+  if (!response.ok) throw new Error(`Richiesta fallita: HTTP ${response.status}`);
+  return response.json();
+}
+```
+
+fetch distingue un errore di rete da una risposta HTTP con stato 404 o 500. In questi ultimi casi la Promise può risolversi: controlla response.ok. Mostra stati distinti per caricamento, risultato vuoto ed errore. Se avvii la richiesta in un effetto, usa AbortController nel cleanup e ignora l’annullamento quando aggiorni la schermata.
+
 
 <a id="scheda-26"></a>
 
-## 26. Autenticazione
+## 26. Autenticazione e ripristino della sessione
 
-Al riavvio mostra una schermata di caricamento mentre ripristini la sessione. Per piccoli token sensibili su iOS e Android puoi usare expo-secure-store. Il server verifica validità e scadenza del token e i permessi per ogni risorsa. Al logout cancella le credenziali locali e invalida la sessione sul server se il backend lo prevede.
-[Documentazione ufficiale](<https://docs.expo.dev/versions/latest/sdk/securestore/>)
+All’avvio mostra una schermata di caricamento mentre ripristini la sessione. Dopo l’accesso, il backend rilascia le credenziali previste dal tuo sistema. Il client può quindi richiedere le risorse protette; il backend verifica il token e l’autorizzazione per ogni richiesta.
 
-Risorsa utile su [github](<https://github.com/academind/react-native-practical-guide-code/tree/11-auth/code/01-starting-code>) 
-Gli argomenti che vedrai sono:
+![Autenticazione e ripristino della sessione — figura 7](media/image19.png)
 
-Signing Users Up & Logging In
+Su Android e iOS, expo-secure-store permette di conservare piccoli valori sensibili, come un token di sessione. La presenza di un valore sul dispositivo non ne prova la validità. Gestisci scadenza, rinnovo e revoca secondo il contratto del backend. Per preferenze prive di segreti puoi usare un archivio non cifrato come AsyncStorage.
 
-Managing Authentication Status
+![Autenticazione e ripristino della sessione — figura 8](media/image3.png)
 
-Storing Authentication Status on the Device
+Dichiara le schermate disponibili in base allo stato della sessione. Quando cambia lo stato, React Navigation può rimuovere lo stack precedente. Dopo il logout, verifica che il tasto Indietro non riapra un’area privata. Cancella le credenziali locali e revoca la sessione sul server quando il servizio lo prevede.
 
+[Flusso di autenticazione con React Navigation](https://reactnavigation.org/docs/auth-flow/)
 
-schema teorico di come funziona il trust del login:
+[Archiviazione sicura con Expo](https://docs.expo.dev/versions/latest/sdk/securestore/)
 
-
-![Autenticazione — figura 7](media/image19.png)
-
-
-
-si possono usare vari tipi di backend per il riconoscimenti, firebase è quello più comodo per interfaccia e praticità ma i processi rimangono sempre gli stessi, questa è una piccola lista:
-
-
-![Autenticazione — figura 8](media/image3.png)
 
 <a id="scheda-27"></a>
 
 ## 27. Fotocamera, posizione, mappe e SQLite
 
-Chiedi il permesso quando l’utente sceglie di scattare la foto o usare la posizione. Gestisci rifiuto e annullamento mantenendo compilabile il resto del modulo. Per conservare una foto dopo il riavvio copia prima il file dalla cache in una directory persistente dell’app e salva l’URI nel database.
-[Documentazione ufficiale](<https://docs.expo.dev/versions/latest/sdk/sqlite/>)
-
-funzioni:
-AddPlace + navigation:
-1. installa navigation e importa “NavigationContainer” da “@react-navigation/native”
-2. importare anche “createNativeStackNavigator” da “react-navigation/native-stack”
-3. l’ipotetica struttura dovrebbe essere:
-import AllPlaces from “./screens/AllPlaces”
-import AddPlace from “./screens/AddPlace”
-
-const Stack = createNativeStackNavigator()
-export default function App(){
- return (
-	&lt;>
-	 &lt;StatusBar style=’dark’/>
-	 &lt;NavigationContainer>
-		&lt;Stack.Navigator>
-			&lt;Stack.Screen name=”AllPlaces” component={AllPlaces}/>				&lt;Stack.Screen name=”AddPlace” component={AddPlace}/>
-		&lt;/Stack.Navigator>
-	 &lt;/NavigationContainer>
-	&lt;/> 
-  )
-}
-
-
+Costruisci una piccola rubrica di luoghi. Registra due schermate: AllPlaces mostra i luoghi salvati, AddPlace raccoglie titolo, immagine e coordinate. All’apertura del dettaglio passa l’ID del luogo. Il nome della rotta deve coincidere con quello registrato nello stack.
 
 ![Fotocamera, posizione, mappe e SQLite — figura 9](media/image12.png)
 
+Nel navigatore puoi aggiungere un pulsante all’intestazione di AllPlaces. Questo frammento presuppone che Stack, AllPlaces, AddPlace e Button siano già definiti o importati.
 
-
-così facendo stai creando una struttura per una navigazione dinamica, ma il passo successivo è creare il componente che porta alla raggiungere il posto:
-
-- creare il bottone che useremo dopo:
-import {Pressable} from ‘react-native’;
-import {Ionicons} from’@expo/vector-icons’;
-
-function IconButton({icon, size, color, onPress}){
-	return &lt;Pressable 
-		style={({pressed})=>[styles.button, pressed && styles.pressed]}
-		onPress={onPress}> 
-		&lt;Ionicons name={icon} size={size} color={color}/>
-	&lt;/Pressable>
-}
-
-export default IconButton;
-
-const styles = StyleSheet.create({
- button:{
-  padding: 8,
-  margin:4,
-  justifyContent: ‘center’,
-  alignItems: ‘center’
- },
- pressed:{
-  opacity:0.7	
- }
-});
-
-ora torniamo nel componente iniziale e passiamo la proprietà per poter navigare tra le pagine:
-import AllPlaces from “./screens/AllPlaces”
-import AddPlace from “./screens/AddPlace”
-import IconButton from “./components/UI/IconButton”
-
-const Stack = createNativeStackNavigator()
-export default function App(){
- return (
-	&lt;>
-	 &lt;StatusBar style=’dark’/>
-	 &lt;NavigationContainer>
-		&lt;Stack.Navigator>
-			&lt;Stack.Screen 
-				name=”AllPlaces” 
-				component={AllPlaces}
-				options={({navigation})=>({
-				  headerRight:({tintColor})=>(
-				   &lt;IconButton
-				    icon=”add”
-				    size={24}
-				    color={tintColor}
-					onPress={()=>navigation.navigate(‘AddPlace’)}
-				   />
-				),
-			})}
-		/>
-			&lt;Stack.Screen name=”AddPlace” component={AddPlace}/>
-		&lt;/Stack.Navigator>
-	 &lt;/NavigationContainer>
-	&lt;/> 
-  )
-}
-
-quindi si passa da avere solo questa scritta “No places added yet - start adding some!” ad avere anche un bottone in alto a desta che se lo si tocca ti sposta alla pagina:
-
+```jsx
+<Stack.Navigator>
+  <Stack.Screen name="AllPlaces" component={AllPlaces}
+    options={({ navigation }) => ({
+      title: 'Luoghi',
+      headerRight: () => <Button title="Aggiungi" onPress={() => navigation.navigate('AddPlace')} />,
+    })} />
+  <Stack.Screen name="AddPlace" component={AddPlace} options={{ title: 'Nuovo luogo' }} />
+</Stack.Navigator>
+```
 
 ![Fotocamera, posizione, mappe e SQLite — figura 10](media/image9.png)
 
-
-
-
 ![Fotocamera, posizione, mappe e SQLite — figura 11](media/image1.png)
 
+### Acquisire una foto e la posizione
 
-quando vuoi cambiare il nome dell'interazione della pagina ad esempio da questo:
-import AllPlaces from “./screens/AllPlaces”
-import AddPlace from “./screens/AddPlace”
-import IconButton from “./components/UI/IconButton”
+Installa i moduli richiesti dall’esercizio. Configura i plugin e le descrizioni dei permessi previste dalla tua build. Chiedi il permesso al momento dell’azione, sia su Android sia su iOS. Se l’utente lo nega, lascia disponibili i campi che può compilare a mano.
 
-const Stack = createNativeStackNavigator()
-export default function App(){
- return (
-	&lt;>
-	 &lt;StatusBar style=’dark’/>
-	 &lt;NavigationContainer>
-		&lt;Stack.Navigator>
-			&lt;Stack.Screen 
-				name=”AllPlaces” 
-				component={AllPlaces}
-				options={({navigation})=>({
-				  headerRight:({tintColor})=>(
-				   &lt;IconButton
-				    icon=”add”
-				    size={24}
-				    color={tintColor}
-					onPress={()=>navigation.navigate(‘AddPlace’)}
-				   />
-				),
-			})}
-		/>
-			&lt;Stack.Screen name=”AddPlace” component={AddPlace}/>
-		&lt;/Stack.Navigator>
-	 &lt;/NavigationContainer>
-	&lt;/> 
-  )
+```sh
+npx expo install expo-image-picker expo-location react-native-maps expo-sqlite
+```
+
+```js
+import * as ImagePicker from 'expo-image-picker';
+import * as Location from 'expo-location';
+
+export async function takePhoto() {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (!permission.granted) return { status: 'denied' };
+  const result = await ImagePicker.launchCameraAsync({ quality: 0.7 });
+  if (result.canceled) return { status: 'canceled' };
+  return { status: 'ok', uri: result.assets[0].uri };
 }
 
-
-lo vuoi rendere questo:
-import AllPlaces from “./screens/AllPlaces”
-import AddPlace from “./screens/AddPlace”
-import IconButton from “./components/UI/IconButton”
-
-const Stack = createNativeStackNavigator()
-export default function App(){
- return (
-	&lt;>
-	 &lt;StatusBar style=’dark’/>
-	 &lt;NavigationContainer>
-		&lt;Stack.Navigator>
-			&lt;Stack.Screen 
-				name=”AllPlaces” 
-				component={AllPlaces}
-				options={({navigation})=>({
-				  headerRight:({tintColor})=>(
-				   &lt;IconButton
-				    icon=”add”
-				    size={24}
-				    color={tintColor}
-					onPress={()=>navigation.navigate(‘AddPlace’)}
-				   />
-				),
-			})}
-		/>
-			&lt;Stack.Screen 
-				name=”AddPlace” 
-				component={AddPlace}
-				options={{
-					title: “Add a new place”
-				}}
-			/>
-		&lt;/Stack.Navigator>
-	 &lt;/NavigationContainer>
-	&lt;/> 
-  )
+export async function readCoordinates() {
+  const permission = await Location.requestForegroundPermissionsAsync();
+  if (!permission.granted) return null;
+  const { coords } = await Location.getCurrentPositionAsync({});
+  return { latitude: coords.latitude, longitude: coords.longitude };
 }
+```
 
+Gestisci anche gli errori delle due operazioni nella schermata. getCurrentPositionAsync legge una posizione singola. Per seguire gli spostamenti, avvia una sottoscrizione e rimuovila quando smetti di usarla. Se vuoi conservare la foto, copia il file in una directory persistente dell’app prima di registrare l’URI nel database.
 
-così che al posto di “AddPlace” vedi “Add a new place” nell'interazione una volta che clicchi il pulsante più.
-Se non usi framework per lo stile puoi creare un file js che contiene un oggetto con tutti i colori che ti servono per poi invocarlo quando ti serve nel documento dove lavori.
-per dare il permesso all’utente di inserire del testo in un campo devi usare il frammento &lt;TextInput/> e devi ovviamente usare lo “useState” di react per immagazzinare i dati e le altre classi viste per implementare più valore.
-per invocare una feature del dispositivo puoi usare i modelli expo che in genere sono compatibili sia per android che per ios e web.
-Una volta scaricato il pacchetto devi configurare il file app.json aggiungendo i permessi che va ad influenzare.
-esempio di struttura di come si invoca il componente camera di expo:
-import { Button, View } from 'react-native';
-import { launchCameraAsync } from 'expo-image-picker';
+[Acquisire immagini con Expo](https://docs.expo.dev/versions/latest/sdk/imagepicker/)
 
-function ImagePicker() {
-async function takeImageHandler() {
-const image = await launchCameraAsync({
-allowsEditing: true,
-aspect: [16, 9],
-quality: 0.5,
-});
-console. log(image);
+[Posizione e geocodifica inversa](https://docs.expo.dev/versions/latest/sdk/location/)
+
+### Mostrare il punto sulla mappa
+
+Passa le coordinate a MapView e Marker di react-native-maps. Assegna un’altezza alla mappa. initialRegion imposta la vista iniziale; per seguire successive selezioni, controlla region oppure usa i metodi della mappa. Se converti le coordinate in un indirizzo, gestisci anche l’assenza di risultati.
+
+```jsx
+import MapView, { Marker } from 'react-native-maps';
+
+export function PlaceMap({ point }) {
+  if (!point) return null;
+  return (
+    <MapView style={{ height: 240 }}
+      initialRegion={{ ...point, latitudeDelta: 0.02, longitudeDelta: 0.02 }}>
+      <Marker coordinate={point} />
+    </MapView>
+  );
 }
+```
 
-return (
-&lt;View>
-&lt;View>&lt;/View>
-&lt;Button title="Take Image" onPress={takeImageHandler} />
-&lt;/View>
-);
+### Salvare e ricaricare un luogo
 
-considera che da android così va ma da ios no per una questione di permessi.
-per farla andare anche su ios devi introdurre un componente nativo di expo che sarebbe: useCameraPermissions()
-che in pratica fa uscire un banner di consenso della camera nell’app.
-la sintassi giusta è:
-const [cameraPermissionInformation, requestPermission]=useCameraPermissions();
-async function verifyPermissions()
-if (cameraPermissionInformation.status === PermissionStatus. UNDETERMINED) {
-const permissionResponse = await requestPermission();
-
-return permissionResponse.granted;
-
-}
-
-if (cameraPermissionInformation.status === PermissionStatus.DENIED) {
-Alert.alert(
-'Insufficient Permissions!',
-'You need to grant camera permissions to use this app.'
-);
-return false;
-};
-
-return true;
-}
-
-async function takeImageHandler() {
-const hasPermission = await verifyPermissions();
-if (!hasPermission) {
-return;
-}
-const image = await launchCameraAsync({
-allowsEditing: true,
-aspect: [16, 9],
-quality: 0.5,
-});
-console. log(image);
-}
-function ImagePicker() {
-async function takeImageHandler() {
-const image = await launchCameraAsync({
-allowsEditing: true,
-aspect: [16, 9],
-quality: 0.5,
-});
-console. log(image);
-}
-
-return (
-&lt;View>
-&lt;View>&lt;/View>
-&lt;Button title="Take Image" onPress={takeImageHandler} />
-&lt;/View>
-);
-
-
-per creare un bottone custom puoi usare:
-
-import {Pressable, Text} from ‘react-native’;
-import {Ionicons} from ‘@expo/vector-icons’;
-
-function CustomButton({onPress, icon, children}){
-return &lt;Pressable onPress={onPress}> 
-		&lt;Ionicons name={icon}/>
-		&lt;Text>{children}&lt;/Text>
-	&lt;/Pressable>
-}
-
-export default CustomButton;
-
-Considera che questa struttura ti permette di utilizzare il bottone come vuoi, ad esempio per un bottone per la mappa, la cam o anche per la posizione.
-per prendere la posizione dell’utente in tempo reale devi usare: getCurrentPositionAsync da expo-location, puoi procedere a creare questa funzione con questo componente:
-const [locationPermissionInformation, requestPermission
-=useForegroundPermissions()
-
-async function verifyPermissions(){
-	if (locationPermissionInformation.status === PermissionStatus. UNDETERMINED) {
-const permissionResponse = await requestPermission();
-
-return permissionResponse.granted;
-
-}
-
-if (locationPermissionInformation.status === PermissionStatus.DENIED) {
-Alert.alert(
-'Insufficient Permissions!',
-'You need to grant location permissions to use this app.'
-);
-return false;
-};
-
-return true;
-
-}
-
-async function getLocationHandler(){
-	const hasPermission = await verifyPermissions()
-	if(!hasPermission){
-		return;
-	}
-	const location = await getCurrentPositionAsync();
-	console.log(location)
-}
-
-Puoi avere anche una preview di una mappa con ad esempio fatta con googlemaps api , come sempre superato x usi devi pagare, probabilmente esistono altre librerie.
-e puoi integrare una preview o una mappa in generale con il “recat-native-maps”
-Considera che react, quando stai vedendo il corso, react non supporta più “react-native-maps ” puoi bypassare compilandola. (ma sono sicuro che ci sono delle alternative)
-creazione compente mappa:
-import MapView, {Marker} from ‘react-native-maps’;
-
-function Map(){
-	const region = {
-		latitude: 37.78,
-		longitude: -122.43,
-		latitudeDelta: 0.0922,
-		longitudeDelta: 0.0421
-	};
-	return &lt;MapView initialRegion={region}>&lt;/MapView>
-}
-
-export default Map;
-
-una volta che hai impostato la picked position sulla mappa puoi convertire in un indirizzo leggibile  sempre tramite le api di google (ma credo che ci siano altre librerie)
-In un'app React Native, non si tratta di scegliere uno o l'altro, perché SQLite e gli stati (useState, Redux, Zustand) risolvono problemi diversi e lavorano insieme. La differenza principale sta nella persistenza e nella gestione di grandi volumi di dati.
-Ecco i motivi principali per cui dovresti usare SQLite (o un database locale) invece di affidarti solo agli stati in memoria:
-1. Persistenza dei dati
-- Stati di React Native: Vivono esclusivamente nella memoria RAM. Se l'utente chiude l'app, riavvia il telefono o il sistema operativo termina l'app in background per liberare risorse, tutti i dati nello stato vengono persi.
-- SQLite: Scrive i dati direttamente sulla memoria fisica (disco) dello smartphone. I dati rimangono salvati anche a dispositivo spento e sono subito disponibili alla riapertura dell'app.
-2. Uso della memoria RAM e prestazioni
-Stati: Caricare migliaia di record (es. una cronologia di chat, un catalogo prodotti o migliaia di transazioni) in uno stato in memoria può rallentare l'app, causare lag nell'interfaccia e portare a crash per esaurimento della RAM (Out of Memory).
-SQLite: Permette di tenere i dati su disco e caricare in memoria solo la piccola porzione necessaria in quel momento (es. i primi 20 risultati di una lista), mantenendo l'app veloce e leggera.
-3. Query complesse e relazioni
-Stati: Filtrare, ordinare o incrociare dati complessi richiede di scrivere logica JavaScript (come .filter(), .map(), .reduce()) sul thread JS, che può bloccare le animazioni e l'interattività se i dati sono tanti.
-SQLite: È un vero database relazionale. Sfrutta indici e il linguaggio SQL per eseguire ricerche, filtri, ordinamenti e JOIN tra tabelle diverse in pochi millisecondi, senza appesantire il thread principale di React Native.
-4. Funzionamento Offline-First
-Stati: Se l'app dipende da chiamate API per riempire lo stato, senza connessione internet l'utente vede una schermata vuota o un errore.
-SQLite: Permette di salvare in locale le azioni dell'utente (es. creazione di note, compilazione di moduli) anche senza rete. Appena torna la connessione, l'app può sincronizzare i dati con il server in background
-Database locale con expo-sqlite
-Installa con npx expo install expo-sqlite. Attendi init() all’avvio prima di interrogare il database. getFirstAsync restituisce null se l’ID è assente.
+SQLite conserva i record sul dispositivo dopo il riavvio. Lo stato React mantiene in memoria i risultati da mostrare. Nel modulo seguente, chiama e attendi init() all’avvio. Il titolo è obbligatorio; foto, indirizzo e coordinate possono mancare. Associa i valori ai segnaposto SQL, anche quando il titolo contiene un apostrofo.
 
 ```js
 import { openDatabaseAsync } from 'expo-sqlite';
@@ -805,16 +586,18 @@ const database = openDatabaseAsync('places.db');
 export async function init() {
   const db = await database;
   await db.execAsync(`CREATE TABLE IF NOT EXISTS places (
-    id INTEGER PRIMARY KEY, title TEXT NOT NULL, imageUri TEXT NOT NULL,
-    address TEXT NOT NULL, lat REAL NOT NULL, lng REAL NOT NULL
+    id INTEGER PRIMARY KEY, title TEXT NOT NULL, imageUri TEXT,
+    address TEXT, lat REAL, lng REAL
   )`);
 }
 
-export async function insertPlace({ title, imageUri, address, lat, lng }) {
+export async function insertPlace({ title, imageUri = null, address = null, lat = null, lng = null }) {
   const db = await database;
+  const name = title.trim();
+  if (!name) throw new Error('Inserisci un titolo.');
   const result = await db.runAsync(
     'INSERT INTO places (title, imageUri, address, lat, lng) VALUES (?, ?, ?, ?, ?)',
-    title, imageUri, address, lat, lng
+    name, imageUri, address, lat, lng
   );
   return result.lastInsertRowId;
 }
@@ -828,126 +611,100 @@ export async function fetchPlaceDetails(id) {
 }
 ```
 
+L’esempio presuppone un database nuovo. CREATE TABLE IF NOT EXISTS conserva la struttura di una tabella già presente: se modifichi i vincoli di un’app distribuita, prevedi una migrazione. getFirstAsync restituisce null quando il record è assente. Prova a salvare «L’Aquila», chiudi l’app e verifica che la scheda sia ancora leggibile al riavvio.
+
+[API asincrone di Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/)
+
+
 <a id="scheda-28"></a>
 
-## 28. Sviluppare senza Expo
+## 28. Sviluppare con i progetti nativi
 
-Con il progetto nativo gestito direttamente, prepara Android Studio e l’SDK Android oppure Xcode su macOS per iOS. Metro e Fast Refresh funzionano anche con Expo. Dopo aver aggiunto o modificato codice nativo, ricompila il client.
+Se gestisci direttamente Android e iOS, prepara Android Studio e l’SDK Android per il primo progetto. Per compilare localmente il progetto iOS occorrono macOS e Xcode. Verifica nella documentazione della tua versione i requisiti della toolchain.
 
-	
+![Sviluppare con i progetti nativi — figura 12](media/image5.png)
 
-![Sviluppare senza Expo — figura 12](media/image5.png)
+Metro serve il codice JavaScript durante lo sviluppo. Fast Refresh aggiorna molte modifiche ai componenti sia nei progetti con Expo sia in quelli gestiti direttamente. Ricompila l’app quando cambi codice nativo, una dipendenza nativa o una configurazione incorporata nel binario.
 
+![Sviluppare con i progetti nativi — figura 13](media/image20.png)
 
-
-
-![Sviluppare senza Expo — figura 13](media/image20.png)
-
-
-una cosa importante quando avvi il progetto senza expo l’app si aggiorna senza che fermi l’app ogni volta poiché è in locale.
 
 <a id="scheda-29"></a>
 
-## 29. Pubblicare l’app
+## 29. Preparare e pubblicare una build
 
-Prima del rilascio controlla android.package, ios.bundleIdentifier, version e i numeri di build. Configura i profili con eas build:configure. Esegui eas build --platform all per compilare entrambe le piattaforme. La build firmata e l’invio agli store sono due operazioni distinte. Prova prima una build interna.
-[Documentazione ufficiale](<https://docs.expo.dev/build/setup/>)
+Prima di generare una build di distribuzione, scegli identificatori stabili per l’app e verifica icone, permessi e configurazione del backend di produzione. Prova il percorso principale su una build interna.
 
-limiti dell’operare senza e con expo
+![Preparare e pubblicare una build — figura 14](media/image4.png)
 
+In un progetto Expo controlla android.package e ios.bundleIdentifier. Distingui la versione visibile all’utente dai numeri usati per identificare la build: versionCode su Android e buildNumber su iOS. Verifica se il progetto gestisce questi valori localmente o tramite EAS.
 
-![Pubblicare l’app — figura 14](media/image4.png)
+![Preparare e pubblicare una build — figura 15](media/image2.png)
 
+Con EAS CLI installata e un account configurato, prepara i profili e avvia la compilazione. Puoi scegliere android, ios oppure all per entrambe le piattaforme.
 
-configurazioni chiave 
+```sh
+eas build:configure
+eas build --platform all --profile production
+```
 
+![Preparare e pubblicare una build — figura 16](media/image11.png)
 
-![Pubblicare l’app — figura 15](media/image2.png)
+La firma identifica il soggetto che distribuisce il binario. Per iOS configura le credenziali e il profilo richiesti dalla destinazione. Per Android verifica la configurazione della chiave di firma prevista dal canale di distribuzione.
 
+![Preparare e pubblicare una build — figura 17](media/image10.png)
 
-Ricorda di aggiornare la versione dell’app che rilasci 
-Un’altra piccola hit può essere che le info dell’app sono scritte nell’app.json, ad esempio non puoi cambiare l’allocazione degli icon ma puoi anche semplicemente sostituire quelli presenti nella cartella assets.
-EAS (Expo Application Services) è l'insieme di servizi cloud di Expo che serve a compilare, distribuire, aggiornare e monitorare app realizzate con Expo e React Native .
-considera che quando devi fare la build con l’eas per i due os puoi scegliere una piattaforma per volta:
+![Preparare e pubblicare una build — figura 18](media/image8.png)
 
+Una build completata produce un artefatto. Per pubblicarlo devi ancora inviarlo allo store, completare la scheda dell’app e seguire il processo di revisione o rilascio previsto. Controlla il comportamento con una nuova installazione e con un aggiornamento dalla versione precedente.
 
-![Pubblicare l’app — figura 16](media/image11.png)
+[Configurare la prima build con EAS](https://docs.expo.dev/build/setup/)
 
-
-
-
-Apple richiede la firma digitale di ogni app iOS per verificare l'identità dello sviluppatore e garantire che il codice non sia stato manomesso prima di poterlo installare o pubblicare.
-
-
-![Pubblicare l’app — figura 17](media/image10.png)
-
-
-
-![Pubblicare l’app — figura 18](media/image8.png)
-
-
-considera che se non vuoi deployare un app con expo lo puoi fare ma ti conviene andare sulla documentazione ufficiale che ti spiegano.
 
 <a id="scheda-30"></a>
 
 ## 30. Notifiche locali e push
 
-Una notifica locale viene programmata dall’app. Per una push remota il backend invia il messaggio al servizio push usando il token del dispositivo. Configura il plugin expo-notifications nell’app config, ricompila il client e chiedi il permesso a runtime. Su Android crea il canale prima di richiedere il token. Con Expo Push Service passa il projectId a getExpoPushTokenAsync. Rimuovi i listener quando la schermata viene smontata.
-[Documentazione ufficiale](<https://docs.expo.dev/push-notifications/push-notifications-setup/>)
-
-quello che vedremo principalmente è:
-1. lavorare sulle notifiche locali 
-2. capire l’inoltro delle notifche
-
+Un promemoria locale viene programmato sul dispositivo. Una notifica push parte da un servizio remoto. Scegli il primo per ricordare una scadenza già nota all’app; scegli la seconda per avvisare di un evento che si verifica sul server.
 
 ![Notifiche locali e push — figura 19](media/image13.png)
 
-
-puoi usare la parte di notification di expo che si può simulare su dispositivi veri o lanciarlo in locale:
-
+Installa expo-notifications con npx expo install expo-notifications e configura il relativo plugin nell’app config. Le modifiche native richiedono una nuova build. Per il percorso push usa una development build compatibile e configura le credenziali della piattaforma.
 
 ![Notifiche locali e push — figura 20](media/image7.png)
 
-
-per configurarlo configura il plugin nell’app config e richiedi i permessi a runtime 
-
+Su Android crea il canale prima di richiedere il permesso o il token. Chiedi il consenso quando l’utente attiva la funzione. Se lo nega, l’app deve restare utilizzabile.
 
 ![Notifiche locali e push — figura 21](media/image18.png)
 
+Per provare un promemoria locale, dopo aver ottenuto i permessi, programma una singola notifica. Se l’app è in primo piano, configura anche il comportamento di presentazione con setNotificationHandler.
 
-considera che puoi personalizzare colore e icona solo su android mentre il sound è un pò per tutti
+```js
+import * as Notifications from 'expo-notifications';
 
+export function remindInOneMinute() {
+  return Notifications.scheduleNotificationAsync({
+    content: { title: 'Lettura', body: 'È il momento di riprendere il libro.' },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: 60,
+    },
+  });
+}
+```
 
 ![Notifiche locali e push — figura 22](media/image23.png)
 
-
-esempio: 
-
-
 ![Notifiche locali e push — figura 23](media/image6.png)
-
-
-
 
 ![Notifiche locali e push — figura 24](media/image15.png)
 
-
-
-paggina di esempi [https://docs.expo.dev/versions/latest/sdk/notifications/#notificationcontentinput](<https://docs.expo.dev/versions/latest/sdk/notifications/#notificationcontentinput>)
-
-paggina di lista di trigger [https://docs.expo.dev/versions/latest/sdk/notifications/#notificationtriggerinput](<https://docs.expo.dev/versions/latest/sdk/notifications/#notificationtriggerinput>) 
-
-link per il codice completo [https://docs.expo.dev/push-notifications/push-notifications-setup/](<https://docs.expo.dev/push-notifications/push-notifications-setup/>)
-
-per la ricezione delle notifiche devi usare l’addNotificationReceivedListener magari in un useEffect collegato ad un valore o standard
- per interagire con le risposte che arrivano devi usare addNotificationResponseReceivedListener 
-
-comprensione del processo di notifiche:
-
+Per Expo Push Service ottieni il token con getExpoPushTokenAsync({ projectId }) e invialo al tuo backend. Il backend invia il messaggio al servizio push e controlla le ricevute. Mantieni aggiornati i token associati ai dispositivi.
 
 ![Notifiche locali e push — figura 25](media/image16.png)
 
+addNotificationReceivedListener osserva la ricezione mentre l’app è in esecuzione. addNotificationResponseReceivedListener gestisce l’interazione dell’utente. Se una notifica apre l’app da chiusa, recupera anche l’ultima risposta all’avvio. Rimuovi le sottoscrizioni nel cleanup dell’effetto. Verifica separatamente primo piano, sfondo e avvio da app chiusa.
 
+[Configurare la consegna push](https://docs.expo.dev/push-notifications/push-notifications-setup/)
 
-
-per l'inoltro dei messaggi dovresti usare getExpoPushTokenAsync.
+[Trigger e listener di expo-notifications](https://docs.expo.dev/versions/latest/sdk/notifications/)
