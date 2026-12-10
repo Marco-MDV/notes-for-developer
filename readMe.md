@@ -1,10 +1,10 @@
 # Notes for Developers
 
-A collection of practical notes for developers learning web development. Each guide explains the main concepts and includes examples you can try.
+A collection of practical notes for developers learning web and mobile development. Each guide explains the main concepts and includes examples you can try.
 
 | Section | Topics |
 | --- | --- |
-| [Front-end](Front-End/readMe.md) | HTML, CSS, Bootstrap, Tailwind CSS, React, and Next.js |
+| [Front-end](Front-End/readMe.md) | HTML, CSS, Bootstrap, Tailwind CSS, React, Next.js, and React Native |
 | [Back-end](Back-End/readMe.md) | Node.js, Express, file uploads, password hashing, and MongoDB with Mongoose |
 | [Google](Google/Google.md) | Google sign-in with Passport |
 
